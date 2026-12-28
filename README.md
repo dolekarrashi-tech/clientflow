@@ -8,7 +8,7 @@ A lightweight freelance workspace for tracking leads, projects, and payments. Bu
 
 ## Live demo
 
-After enabling GitHub Pages, the project will be available at `https://YOUR-USERNAME.github.io/clientflow/`.
+[Open ClientFlow](https://dolekarrashi-tech.github.io/clientflow/)
 
 ## Features
 
