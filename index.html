@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <meta name="description" content="ClientFlow helps independent freelancers keep leads, projects, and payments organised." />
+  <title>ClientFlow — Freelance workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="ClientFlow home"><span class="brand-mark">c</span><span>clientflow<span class="brand-period">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-view="leads"><span class="nav-icon">◇</span> Leads <span class="nav-count" id="lead-count">0</span></button>
+        <button class="nav-link" data-view="projects"><span class="nav-icon">▤</span> Projects</button>
+        <button class="nav-link" data-view="payments"><span class="nav-icon">₹</span> Payments</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-spark">✳</span><strong>Small steps add up.</strong><p>Keep your pipeline moving. A little progress every day makes a difference.</p></div>
+        <div class="profile"><div class="avatar">Y</div><div><strong>Your workspace</strong><span>Freelancer account</span></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="button button-dark button-small" id="quick-add">＋ Add new</button></div>
+      </header>
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS, AT A GLANCE</p><h1>Good to see you<span class="heading-dot">.</span></h1><p class="subheading">Here's what's happening with your freelance work.</p></div><button class="button button-light" id="overview-add">＋ Add a lead</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total revenue</span><span class="stat-icon mint">₹</span></div><strong id="stat-revenue">₹0</strong><small>Payments marked as paid</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active projects</span><span class="stat-icon lavender">↗</span></div><strong id="stat-projects">0</strong><small>Projects in progress</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open leads</span><span class="stat-icon peach">◇</span></div><strong id="stat-leads">0</strong><small>Potential client opportunities</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending payments</span><span class="stat-icon yellow">◷</span></div><strong id="stat-pending">₹0</strong><small id="pending-count">0 invoices awaiting payment</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel pipeline-panel"><div class="panel-heading"><div><p class="eyebrow">SALES PIPELINE</p><h2>Lead overview</h2></div><button class="text-button" data-go="leads">View all ↗</button></div><div id="pipeline" class="pipeline-list"></div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><p class="eyebrow">KEEP AN EYE ON</p><h2>Next up</h2></div><span class="subtle-icon">◷</span></div><div id="upcoming-list" class="upcoming-list"></div></section>
+        </div>
+        <section class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">RECENT WORK</p><h2>Projects</h2></div><button class="text-button" data-go="projects">All projects ↗</button></div><div class="table-wrap"><table><thead><tr><th>PROJECT</th><th>CLIENT</th><th>STATUS</th><th>VALUE</th><th>DUE DATE</th></tr></thead><tbody id="recent-projects"></tbody></table></div></section>
+      </section>
+      <section class="view" id="view-leads">
+        <div class="page-heading"><div><p class="eyebrow">GROW YOUR PIPELINE</p><h1>Leads<span class="heading-dot">.</span></h1><p class="subheading">Keep track of people who could become your next client.</p></div><button class="button button-dark" id="add-lead">＋ Add lead</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="lead-search" type="search" placeholder="Search leads..." aria-label="Search leads" /></div><select id="lead-filter" aria-label="Filter leads"><option value="all">All stages</option><option>New</option><option>Contacted</option><option>Proposal sent</option><option>Won</option><option>Lost</option></select></div>
+        <section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>COMPANY</th><th>SERVICE</th><th>EST. VALUE</th><th>STAGE</th><th></th></tr></thead><tbody id="leads-table"></tbody></table></div><div class="empty-state hidden" id="leads-empty"><span>◇</span><h3>No leads yet</h3><p>Add your first potential client to start building your pipeline.</p><button class="button button-dark" id="empty-add-lead">＋ Add your first lead</button></div></section>
+      </section>
+      <section class="view" id="view-projects">
+        <div class="page-heading"><div><p class="eyebrow">MAKE GOOD WORK HAPPEN</p><h1>Projects<span class="heading-dot">.</span></h1><p class="subheading">A clear view of the work you're delivering.</p></div><button class="button button-dark" id="add-project">＋ Add project</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="project-search" type="search" placeholder="Search projects..." aria-label="Search projects" /></div><select id="project-filter" aria-label="Filter projects"><option value="all">All statuses</option><option>Planning</option><option>In progress</option><option>Review</option><option>Completed</option></select></div>
+        <div class="project-grid" id="project-grid"></div><div class="empty-state panel hidden" id="projects-empty"><span>▤</span><h3>No projects yet</h3><p>Turn a new opportunity into a project and keep the details in one place.</p><button class="button button-dark" id="empty-add-project">＋ Add a project</button></div>
+      </section>
+      <section class="view" id="view-payments">
+        <div class="page-heading"><div><p class="eyebrow">KNOW WHAT'S COMING IN</p><h1>Payments<span class="heading-dot">.</span></h1><p class="subheading">Track what you've earned and what's still outstanding.</p></div><button class="button button-dark" id="add-payment">＋ Add payment</button></div>
+        <div class="payment-summary"><article class="payment-total"><span>Collected</span><strong id="payment-collected">₹0</strong><small>Marked as paid</small></article><article><span>Awaiting payment</span><strong id="payment-awaiting">₹0</strong><small>Still to be collected</small></article></div>
+        <section class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">PAYMENT TRACKER</p><h2>All payments</h2></div><select id="payment-filter" aria-label="Filter payments"><option value="all">All payments</option><option>Paid</option><option>Pending</option></select></div><div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CLIENT</th><th>AMOUNT</th><th>DUE DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="payments-table"></tbody></table></div><div class="empty-state hidden" id="payments-empty"><span>₹</span><h3>No payments tracked</h3><p>Add a payment to keep your cash flow organised.</p><button class="button button-dark" id="empty-add-payment">＋ Add payment</button></div></section>
+      </section>
+      <footer class="footer-note">Made for independent work <span>✳</span> <span class="footer-right">ClientFlow · Your data stays in this browser</span></footer>
+    </main>
+  </div>
+  <dialog class="modal" id="item-modal"><form id="item-form" method="dialog"><div class="modal-heading"><div><p class="eyebrow" id="modal-eyebrow">NEW ENTRY</p><h2 id="modal-title">Add a lead</h2></div><button class="icon-button" type="button" id="modal-close" aria-label="Close">×</button></div><div id="modal-fields" class="form-grid"></div><div class="form-actions"><button class="button button-light" type="button" id="modal-cancel">Cancel</button><button class="button button-dark" type="submit">Save details</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
