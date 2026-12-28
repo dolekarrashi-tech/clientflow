@@ -1,5 +1,9 @@
 # ClientFlow
 
+![Desktop preview](screenshots/desktop.png)
+
+[View mobile preview](screenshots/mobile.png)
+
 A lightweight freelance workspace for tracking leads, projects, and payments. Built as a responsive, browser-based product demo with no build tools or paid APIs required.
 
 ## Live demo
